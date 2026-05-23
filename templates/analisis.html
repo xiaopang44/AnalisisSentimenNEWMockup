@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Analisis Sentimen</title>
+
+    <!-- GOOGLE FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- HEADER -->
+        <div class="header">
+
+            <div class="title">
+
+                <h2>
+                    ANALISIS SENTIMEN ULASAN PENGGUNA APLIKASI FLOQ
+                    MENGGUNAKAN ALGORITMA
+                    <br>
+                    SUPPORT VECTOR MACHINE (SVM)
+                </h2>
+
+            </div>
+
+            <div class="menu">
+
+                <a href="/"
+                    style="text-decoration: none; color: inherit;">
+
+                    <h3>Home</h3>
+
+                </a>
+
+                <a href="/analisis-file"
+                    style="text-decoration: none; color: inherit;">
+
+                    <h3>Analisis File</h3>
+
+                </a>
+
+                <a href="/analisis"
+                    style="text-decoration: none; color: inherit;">
+
+                    <h3 class="active">Analisis</h3>
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- CONTENT -->
+        <div class="app-container">
+
+            <!-- HERO -->
+            <div class="hero-section">
+
+                <div class="project-badge">
+
+                    <i class="fas fa-brain"></i>
+                    Analisis Sentimen Teks
+
+                </div>
+
+                <h1>Dashboard Analisis</h1>
+
+                <div class="sub">
+
+                    Analisis komentar dan ulasan pengguna aplikasi FLOQ
+                    menggunakan model machine learning Support Vector Machine (SVM)
+
+                </div>
+
+            </div>
+
+            <!-- ANALYSIS PANEL -->
+            <div class="analysis-panel">
+
+                <div class="panel-header">
+
+                    <h3>
+
+                        <i class="fas fa-magnifying-glass-chart"></i>
+                        Analisis Sentimen
+
+                    </h3>
+
+                </div>
+
+                <div class="analysis-columns">
+
+                    <div class="text-analysis">
+
+                        <h4>
+
+                            <i class="fas fa-pen"></i>
+                            Input Teks
+
+                        </h4>
+
+                        <p style="
+                            margin-top: 10px;
+                            color: #4f6f8a;
+                        ">
+
+                            Masukkan komentar atau ulasan yang ingin dianalisis.
+
+                        </p>
+
+                        <!-- FORM -->
+                        <form method="POST">
+
+                            <textarea
+                                name="text"
+                                id="inputText"
+                                placeholder="Contoh: Aplikasi FLOQ sangat membantu dan mudah digunakan"
+                                required>{{ input_user if input_user else '' }}</textarea>
+
+                            <button
+                                type="submit"
+                                class="btn-analyze">
+
+                                <i class="fas fa-chart-line"></i>
+                                Analisis Sekarang
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- RESULT -->
+            <div class="analysis-panel"
+                style="margin-top: 30px;">
+
+                <div class="panel-header">
+
+                    <h3>
+
+                        <i class="fas fa-chart-pie"></i>
+                        Hasil Analisis
+
+                    </h3>
+
+                </div>
+
+                <div class="result-box"
+                    style="margin-top: 20px;">
+
+                    {% if hasil %}
+
+                    {% if hasil == 'Positif' %}
+
+                    <div class="positif">
+
+                        😊 Sentimen Positif
+
+                    </div>
+
+                    <div style="
+                        margin-top: 20px;
+                        text-align: center;
+                        color: #4f6f8a;
+                    ">
+
+                        <h3>
+
+                            Teks memiliki kecenderungan sentimen positif
+
+                        </h3>
+
+                        <p>
+
+                            Komentar menunjukkan pengalaman atau opini yang baik
+                            terhadap aplikasi FLOQ.
+
+                        </p>
+
+                    </div>
+
+                    {% else %}
+
+                    <div class="negatif">
+
+                        😞 Sentimen Negatif
+
+                    </div>
+
+                    <div style="
+                        margin-top: 20px;
+                        text-align: center;
+                        color: #4f6f8a;
+                    ">
+
+                        <h3>
+
+                            Teks memiliki kecenderungan sentimen negatif
+
+                        </h3>
+
+                        <p>
+
+                            Komentar menunjukkan pengalaman atau opini yang kurang baik
+                            terhadap aplikasi FLOQ.
+
+                        </p>
+
+                    </div>
+
+                    {% endif %}
+
+                    {% else %}
+
+                    <div style="
+                        text-align: center;
+                        color: #4f6f8a;
+                        padding: 40px 20px;
+                    ">
+
+                        <i class="fas fa-circle-info"
+                            style="
+                            font-size: 40px;
+                            margin-bottom: 15px;
+                        "></i>
+
+                        <h3>
+
+                            Belum Ada Hasil Analisis
+
+                        </h3>
+
+                        <p>
+
+                            Hasil sentimen akan muncul setelah teks dianalisis.
+
+                        </p>
+
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FLOQ - Analisis Sentimen</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+
+        <!-- HEADER -->
+        <div class="header">
+
+            <div class="title">
+                <h2>
+                    ANALISIS SENTIMEN ULASAN PENGGUNA APLIKASI FLOQ
+                    MENGGUNAKAN ALGORITMA
+                    <br>
+                    SUPPORT VECTOR MACHINE (SVM)
+                </h2>
+            </div>
+
+            <div class="menu">
+                <a href="/" style="text-decoration: none; color: inherit;">
+
+                    <h3 class="active">Home</h3>
+
+                </a>
+                <a href="/analisis-file" style="text-decoration: none; color: inherit;">
+
+                    <h3>Analisis File</h3>
+
+                </a>
+                <a href="/analisis" style="text-decoration: none; color: inherit;"><h3>Analisis</h3></a>
+                
+            </div>
+
+        </div>
+
+        <div class="app-container">
+
+            <!-- HERO -->
+
+            <div class="hero-section">
+
+                <div class="project-badge">
+                    <i class="fas fa-chart-line"></i>
+                    Project Analisis Sentimen
+                </div>
+
+                <h1>Aplikasi FLOQ</h1>
+
+                <div class="sub">
+                    Analisis sentimen berbasis machine learning · SVM Classifier
+                </div>
+
+            </div>
+
+            <!-- START CARD -->
+
+            <div class="start-card">
+
+                <div class="start-text">
+
+                    <h2>Mulai Analisis</h2>
+
+                    <p>
+                        Uji sentimen komentar menggunakan model
+                        Support Vector Machine (SVM).
+                    </p>
+
+                </div>
+
+                <button class="btn-start" id="openAnalysisBtn">
+                    <i class="fas fa-microphone-alt"></i>
+                    Mulai Analisis
+                </button>
+
+            </div>
+
+            <!-- FEATURES -->
+
+            <div class="features-title">
+
+                <h3>Fitur Aplikasi</h3>
+
+            </div>
+
+            <div class="features-grid">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        <i class="fas fa-comment-dots"></i>
+                    </div>
+
+                    <h4>Analisis Teks</h4>
+
+                    <p>
+                        Analisis sentimen komentar secara real-time.
+                    </p>
+
+                </div>
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-simple"></i>
+                    </div>
+
+                    <h4>Hasil Akurat</h4>
+
+                    <p>
+                        Menggunakan algoritma SVM dengan TF-IDF.
+                    </p>
+
+                </div>
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+
+                    <h4>Machine Learning</h4>
+
+                    <p>
+                        Model telah dilatih menggunakan dataset ulasan FLOQ.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- ANALYSIS PANEL -->
+
+            <div id="analysisPanel" class="analysis-panel" style="display: none;">
+
+                <div class="panel-header">
+
+                    <h3>
+                        <i class="fas fa-brain"></i>
+                        Dashboard Sentimen FLOQ
+                    </h3>
+
+                </div>
+
+                <div class="analysis-columns">
+
+                    <div class="text-analysis">
+
+                        <h4>
+                            <i class="fas fa-pen-alt"></i>
+                            Analisis Teks
+                        </h4>
+
+                        <p style="margin-top: 0.5rem; color: #4f6f8a;">
+
+                            Masukkan komentar untuk dianalisis sentimennya.
+
+                        </p>
+
+                        <form method="POST">
+
+                            <textarea id="inputText" name="text" placeholder="Contoh: Aplikasi FLOQ sangat membantu!"
+                                required>{{ input_user if input_user else '' }}</textarea>
+
+                            <button type="submit" class="btn-analyze">
+                                <i class="fas fa-magnifying-glass-chart"></i>
+                                Analisis Sentimen
+                            </button>
+
+                        </form>
+
+                        <div class="result-box">
+
+                            {% if hasil %}
+
+                            {% if hasil == 'Positif' %}
+
+                            <div class="positif">
+                                😊 Sentimen Positif
+                            </div>
+
+                            {% else %}
+
+                            <div class="negatif">
+                                😞 Sentimen Negatif
+                            </div>
+
+                            {% endif %}
+
+                            {% else %}
+
+                            <i class="fas fa-info-circle"></i>
+                            Hasil analisis akan muncul di sini.
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <script>
+
+            const openBtn = document.getElementById("openAnalysisBtn");
+
+            const panel = document.getElementById("analysisPanel");
+
+            openBtn.addEventListener("click", () => {
+
+                panel.style.display = "block";
+
+                panel.scrollIntoView({
+                    behavior: "smooth"
+                });
+
+            });
+
+        </script>
+
+</body>
+
+</html>

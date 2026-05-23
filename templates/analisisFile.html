@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisis Sentimen</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- HEADER -->
+        <div class="header">
+
+            <div class="title">
+                <h2>
+                    ANALISIS SENTIMEN ULASAN PENGGUNA APLIKASI FLOQ
+                    MENGGUNAKAN ALGORITMA
+                    <br>
+                    SUPPORT VECTOR MACHINE (SVM)
+                </h2>
+            </div>
+
+            <div class="menu">
+                <a href="/" style="text-decoration: none; color: inherit;">
+
+                    <h3>Home</h3>
+
+                </a>
+                <a href="/analisis-file" style="text-decoration: none; color: inherit;">
+
+                    <h3 class="active">Analisis File</h3>
+
+                </a>
+                <a href="/analisis" style="text-decoration: none; color: inherit;"><h3>Analisis</h3></a>
+            </div>
+
+        </div>
+
+        <!-- BUTTON -->
+        <!-- FORM -->
+        <!-- FORM -->
+       <form method="POST" enctype="multipart/form-data">
+
+    <!-- BUTTON -->
+    <div class="button-group">
+
+        <!-- KIRI -->
+        <div>
+
+            <!-- INPUT FILE DISEMBUNYIKAN -->
+            <input
+                type="file"
+                id="uploadcsv"
+                name="file"
+                accept=".csv"
+                style="display: none;"
+            >
+
+            <!-- BUTTON CUSTOM -->
+            <label for="uploadcsv" class="btn">
+
+                📤 Upload Dataset (.csv)
+
+            </label>
+
+            <!-- NAMA FILE -->
+            {% if nama_file %}
+
+            <span style="
+                margin-left: 12px;
+                font-weight: bold;
+                color: #333;
+            ">
+
+                {{ nama_file }}
+
+            </span>
+
+            {% endif %}
+
+            <br><br>
+
+            <!-- ANALISIS -->
+            <button type="submit" class="btn">
+
+                ▶ Analisis
+
+            </button>
+
+        </div>
+
+    </div>
+
+</form>
+
+        <!-- FILTER -->
+        <h2 class="filter-title">Filter by sentiment:</h2>
+
+        <div class="filter-box">
+            <span>All</span>
+            <span>▼</span>
+        </div>
+
+        <!-- TABLE -->
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th width="39%">Ulasan</th>
+                        <th width="42%">Preprocessing Ulasan</th>
+                        <th width="19%">Sentiment</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% if dataset %}
+
+                    {% for data in dataset %}
+
+                    <tr>
+
+                        <!-- ULASAN -->
+
+                        <td>
+
+                            {{ data.Review }}
+
+                        </td>
+
+                        <!-- PREPROCESSING -->
+
+                        <td>
+
+                            {{ data.Stemming }}
+
+                        </td>
+
+                        <!-- SENTIMENT -->
+
+                        <td class="sentiment">
+
+                            {{ data.Sentiment }}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                    {% else %}
+
+                    <tr>
+
+                        <td></td>
+
+                        <td></td>
+
+                        <td class="sentiment"></td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td></td>
+
+                        <td></td>
+
+                        <td class="sentiment"></td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td></td>
+
+                        <td></td>
+
+                        <td class="sentiment"></td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td></td>
+
+                        <td></td>
+
+                        <td class="sentiment"></td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td></td>
+
+                        <td></td>
+
+                        <td class="sentiment"></td>
+
+                    </tr>
+
+                    {% endif %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,797 @@
+/* =========================================================
+RESET & GLOBAL
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background:
+        linear-gradient(145deg,
+            #f4f7fc 0%,
+            #eef2f5 100%);
+    background-color: #f4f6f9;
+    padding: 30px;
+    color: #2c3e50;
+}
+
+/* =========================================================
+CONTAINER
+========================================================= */
+
+.container {
+    width: 100%;
+}
+
+.app-container {
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+/* =========================================================
+TABLE GLOBAL
+========================================================= */
+
+table {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    margin-bottom: 0;
+    width: 100%;
+    border-collapse: collapse;
+    animation: fadeIn 0.4s ease-out;
+}
+
+/* =========================================================
+HEADER TABLE LAMA
+========================================================= */
+
+table:first-child {
+    background: #2c7da0;
+    border: none;
+    margin-bottom: 20px;
+}
+
+table:first-child td {
+    border: none;
+}
+
+table:first-child h2 {
+    color: white;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    margin: 0;
+    line-height: 1.5;
+    font-size: 20px;
+}
+
+/* =========================================================
+CONTENT TABLE
+========================================================= */
+
+table:last-child {
+    border: none;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+table:last-child td {
+    border: none;
+    vertical-align: top;
+}
+
+/* =========================================================
+SIDEBAR
+========================================================= */
+
+table:last-child td:first-child {
+    background: #f4f8fc;
+    border-right: 1px solid #dce5ec;
+    width: 18%;
+}
+
+table:last-child td:first-child table {
+    background: transparent;
+    box-shadow: none;
+    border: none;
+}
+
+table:last-child td:first-child table td {
+    padding: 8px;
+    border: none;
+}
+
+/* =========================================================
+BUTTON GLOBAL
+========================================================= */
+
+button {
+    background: #e1ecf4;
+    color: #2c7da0;
+    border: 1px solid #cbdde9;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 10px;
+}
+
+button:hover {
+    background: #2c7da0;
+    color: white;
+    border-color: #2c7da0;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(44, 125, 160, 0.2);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* =========================================================
+MAIN CONTENT
+========================================================= */
+
+table:last-child td:last-child {
+    background: white;
+    padding: 25px;
+}
+
+h1 {
+    color: #1f5068;
+    font-size: 24px;
+    font-weight: 500;
+    margin: 0 0 10px 0;
+}
+
+hr {
+    border: none;
+    height: 2px;
+    background: #cbdde9;
+    margin-bottom: 20px;
+}
+
+/* =========================================================
+FORM
+========================================================= */
+
+form {
+    background: #f9fbfd;
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #e2edf2;
+}
+
+label {
+    font-weight: 500;
+    color: #2c3e50;
+    margin-right: 10px;
+}
+
+input[type="file"] {
+    padding: 6px;
+    border: 1px solid #cbdde9;
+    border-radius: 6px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 13px;
+}
+
+input[type="file"]:hover {
+    border-color: #2c7da0;
+}
+
+select {
+    padding: 6px 10px;
+    border: 1px solid #cbdde9;
+    border-radius: 6px;
+    background: white;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin: 0 8px;
+}
+
+select:hover {
+    border-color: #2c7da0;
+}
+
+button[type="submit"] {
+    padding: 6px 16px;
+    font-size: 13px;
+    background: #2c7da0;
+    color: white;
+    border: none;
+    margin-left: 8px;
+}
+
+button[type="submit"]:hover {
+    background: #1f5068;
+    transform: translateY(-1px);
+}
+
+/* =========================================================
+ACTIVE FILE TABLE
+========================================================= */
+
+table:has(b) {
+    background: #e8f0f5;
+    border: 1px solid #cbdde9 !important;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: none;
+}
+
+table:has(b) td {
+    padding: 10px;
+    border: none !important;
+}
+
+table:has(b) td:first-child {
+    background: transparent;
+    font-weight: 500;
+    color: #1f5068;
+}
+
+table:has(b) b {
+    color: #2c7da0;
+    font-weight: 600;
+}
+
+/* =========================================================
+DATA TABLE
+========================================================= */
+
+table:last-child table:last-child {
+    width: 95%;
+    margin: 20px auto;
+    border: 1px solid #e2edf2;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+table:last-child table:last-child th {
+    background: #e8f0f5;
+    color: #1f5068;
+    padding: 12px;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.3px;
+    border-bottom: 1px solid #d4e2ec;
+}
+
+table:last-child table:last-child td {
+    padding: 12px;
+    border-bottom: 1px solid #edf2f6;
+    color: #2c3e50;
+}
+
+table:last-child table:last-child tr:hover {
+    background: #f9fbfd;
+    transition: background 0.2s ease;
+}
+
+table:last-child table:last-child tr:last-child td {
+    border-bottom: none;
+}
+
+/* =========================================================
+RATING COLUMN
+========================================================= */
+
+table:last-child table:last-child td:nth-child(3) {
+    font-weight: 500;
+    text-align: center;
+}
+
+/* =========================================================
+MENU
+========================================================= */
+
+.menu {
+    width: 100%;
+    padding: 10px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 40px;
+    background: white;
+}
+
+.menu h3 {
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.menu h3:hover {
+    color: red;
+}
+
+.active-menu {
+    background: #2c7da0 !important;
+    color: white !important;
+    border-color: #2c7da0 !important;
+}
+
+.active {
+    color: red;
+    border-bottom: 3px solid red;
+    padding-bottom: 5px;
+}
+
+/* =========================================================
+HEADER BAR MODERN
+========================================================= */
+
+.header {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 25px;
+}
+
+.title {
+    background: black;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+.title h2 {
+    line-height: 1.6;
+    font-size: 24px;
+}
+
+/* =========================================================
+BUTTON GROUP
+========================================================= */
+
+.button-group {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    background: white;
+    border: 1px solid #dcdcdc;
+    border-radius: 10px;
+    padding: 14px 22px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.btn:hover {
+    background: #f0f0f0;
+}
+
+/* =========================================================
+FILTER
+========================================================= */
+
+.filter-title {
+    margin-bottom: 12px;
+    color: #333;
+}
+
+.filter-box {
+    background: white;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    padding: 15px 20px;
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+/* =========================================================
+TABLE MODERN
+========================================================= */
+
+thead {
+    background: #e60000;
+    color: white;
+}
+
+thead th {
+    padding: 18px;
+    font-size: 18px;
+}
+
+tbody td {
+    padding: 20px;
+    border-top: 1px solid #e5e5e5;
+    vertical-align: top;
+}
+
+tbody tr:hover {
+    background: #fafafa;
+}
+
+.sentiment {
+    text-align: center;
+    font-weight: bold;
+}
+
+/* =========================================================
+HERO SECTION
+========================================================= */
+
+.hero-section {
+    text-align: center;
+    margin-bottom: 3.5rem;
+}
+
+.project-badge {
+    display: inline-block;
+    background: rgba(44, 125, 160, 0.12);
+    padding: 0.3rem 1rem;
+    border-radius: 40px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #1e5a7a;
+    margin-bottom: 1rem;
+}
+
+.hero-section h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    background: linear-gradient(135deg,
+            #1e4b6e,
+            #2c7da0);
+    -webkit-background-clip: text;
+    color: transparent;
+    margin-bottom: 0.5rem;
+}
+
+.hero-section .sub {
+    color: #4a627a;
+    font-size: 1rem;
+}
+
+/* =========================================================
+START CARD
+========================================================= */
+
+.start-card {
+    background: white;
+    border-radius: 2rem;
+    padding: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+    box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
+}
+
+.start-text h2 {
+    font-size: 1.9rem;
+    margin-bottom: 0.5rem;
+    color: #0f3b4f;
+}
+
+.start-text p {
+    color: #5d7184;
+    max-width: 700px;
+}
+
+.btn-start {
+    background: linear-gradient(105deg,
+            #22668d,
+            #1f8cad);
+    border: none;
+    padding: 0.9rem 2.5rem;
+    border-radius: 60px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+    font-size: 1rem;
+}
+
+.btn-start:hover {
+    transform: translateY(-3px);
+}
+
+/* =========================================================
+FEATURES
+========================================================= */
+
+.features-title {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.features-title h3 {
+    font-size: 2rem;
+    color: #1a3e52;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,
+            minmax(280px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.feature-card {
+    background: white;
+    border-radius: 1.8rem;
+    padding: 1.8rem;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    transition: 0.25s;
+}
+
+.feature-card:hover {
+    transform: translateY(-6px);
+}
+
+.feature-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 1rem;
+    border-radius: 25px;
+    background: #e9f4f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: #2c7da0;
+}
+
+.feature-card h4 {
+    font-size: 1.4rem;
+    margin-bottom: 0.8rem;
+}
+
+.feature-card p {
+    color: #4c637a;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* =========================================================
+ANALYSIS PANEL
+========================================================= */
+
+.analysis-panel {
+    background: white;
+    border-radius: 2rem;
+    padding: 2rem;
+    box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
+    margin-bottom: 2rem;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.panel-header h3 {
+    font-size: 1.6rem;
+    color: #0f3b4f;
+}
+
+.analysis-columns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.text-analysis {
+    flex: 1;
+    background: #fafdff;
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    border: 1px solid #e9f0f5;
+}
+
+textarea {
+    width: 100%;
+    min-height: 140px;
+    border-radius: 1rem;
+    border: 1px solid #cfdfe9;
+    padding: 1rem;
+    font-family: inherit;
+    resize: vertical;
+    margin-top: 1rem;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #2c7da0;
+}
+
+.btn-analyze {
+    margin-top: 1rem;
+    background: #1f6e8c;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 40px;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn-analyze:hover {
+    background: #0f5a78;
+}
+
+.result-box {
+    margin-top: 1.5rem;
+    background: #eff5f9;
+    border-radius: 1rem;
+    padding: 1rem;
+    border-left: 5px solid #2c7da0;
+}
+
+.positif {
+    color: green;
+    font-weight: 700;
+}
+
+.negatif {
+    color: red;
+    font-weight: 700;
+}
+
+/* =========================================================
+SCROLLBAR
+========================================================= */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #eef2f7;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #b9d3e8;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #2c7da0;
+}
+
+/* =========================================================
+FOCUS
+========================================================= */
+
+button:focus,
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(44, 125, 160, 0.2);
+}
+
+/* =========================================================
+ANIMATION
+========================================================= */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================================
+RESPONSIVE
+========================================================= */
+
+@media (max-width: 780px) {
+
+    .start-card {
+        flex-direction: column;
+        gap: 1.5rem;
+        text-align: center;
+    }
+
+    .analysis-columns {
+        flex-direction: column;
+    }
+
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .menu {
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    .title h2 {
+        font-size: 18px;
+    }
+
+    thead th {
+        font-size: 14px;
+    }
+
+    tbody td {
+        font-size: 13px;
+    }
+
+    table:last-child td:first-child {
+        width: 25%;
+    }
+
+    table:last-child td:last-child {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    form {
+        padding: 12px;
+    }
+
+    label,
+    select,
+    input {
+        display: block;
+        margin: 8px 0;
+    }
+
+    button[type="submit"] {
+        margin: 8px 0 0 0;
+    }
+
+    table:last-child table:last-child {
+        font-size: 11px;
+    }
+
+    table:last-child table:last-child th,
+    table:last-child table:last-child td {
+        padding: 8px;
+    }
+}
